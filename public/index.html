@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Management App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Task Manager</h1>
+        <p class="subtitle">Stay organized and productive</p>
+      </header>
+
+      <main>
+        <!-- Task Creation Form -->
+        <section class="task-form-section">
+          <form id="taskForm" class="task-form">
+            <h2 class="form-title">Add New Task</h2>
+
+            <div class="form-group">
+              <label for="taskInput">Title</label>
+              <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter task title"
+                required
+                maxlength="100"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="taskDescription">Description</label>
+              <textarea
+                id="taskDescription"
+                placeholder="Enter task description"
+                maxlength="300"
+              ></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority">
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="taskDueDate">Due Date</label>
+                <input type="date" id="taskDueDate" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Add Task</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Task Filters (Optional - YAGNI consideration) -->
+        <section class="filter-section">
+          <!-- ROW 1 -->
+          <div class="filter-row">
+            <div class="search-section">
+              <input
+                type="text"
+                id="taskSearch"
+                placeholder="Search tasks..."
+              />
+            </div>
+
+            <div class="sort-section">
+              <label for="taskSort" class="sr-only">Sort Tasks</label>
+              <select id="taskSort">
+                <option value="created">Sort by Created Date</option>
+                <option value="dueDate">Sort by Due Date</option>
+                <option value="priority">Sort by Priority</option>
+              </select>
+            </div>
+
+            <div class="filter-buttons">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="pending">Pending</button>
+              <button class="filter-btn" data-filter="completed">
+                Completed
+              </button>
+            </div>
+
+            <div class="task-stats">
+              <span id="taskStats">0 tasks remaining</span>
+            </div>
+          </div>
+
+          <!-- ROW 2 -->
+          <div class="progress-section">
+            <div class="progress-bar">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <span id="progressText">0% Completed</span>
+          </div>
+
+          <!-- ROW 3 -->
+          <div class="stats-dashboard">
+            <div class="stat-card">
+              <span class="stat-label">Total</span>
+              <span id="statTotal" class="stat-value">0</span>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-label">Completed</span>
+              <span id="statCompleted" class="stat-value">0</span>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-label">Pending</span>
+              <span id="statPending" class="stat-value">0</span>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-label">Overdue</span>
+              <span id="statOverdue" class="stat-value">0</span>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-label">High Priority</span>
+              <span id="statHigh" class="stat-value">0</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Task List -->
+        <section class="task-list-section">
+          <ul id="taskList" class="task-list"></ul>
+          <div id="emptyState" class="empty-state hidden">
+            <p>No tasks found. Add one above to get started!</p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="editModal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Edit Task</h3>
+        <input type="text" id="editTitle" />
+        <textarea id="editDescription"></textarea>
+        <select id="editPriority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+        <input type="date" id="editDueDate" />
+        <div class="modal-actions">
+          <button id="saveEdit" class="btn btn-primary">Save</button>
+          <button id="cancelEdit" class="btn btn-danger">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="../dist/main.js"></script>
+</html>

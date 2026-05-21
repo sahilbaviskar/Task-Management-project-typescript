@@ -1,0 +1,19 @@
+{
+  "name": "task-management",
+  "version": "1.0.0",
+  "description": "Develop the  application using **SOLID**, **KISS**, **DRY**, and **YAGNI** principles. The tech stack is **HTML**, **TypeScript**, and **CSS** (no frameworks/library).",
+  "main": "index.js",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@autocode.git.epam.com:sahil_somnathbaviskar/task-management.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
